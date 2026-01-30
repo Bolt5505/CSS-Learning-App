@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive CSS Layout Learning App - Master Box Model, Flexbox, Grid, and more with hands-on exercises">
+  <title>CSS Layout Learning App - Professional Edition</title>
+
+  <link rel="stylesheet" href="CSS/styles.css" />
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <ul>
+      <li><a href="#" onclick="renderHome()" aria-label="Go to home page">🏠 Home</a></li>
+      <li><a href="#" onclick="showBoxModel()" aria-label="Box Model lab">📦 Box Model</a></li>
+      <li><a href="#" onclick="showFlexbox()" aria-label="Flexbox lab">🔀 Flexbox</a></li>
+      <li><a href="#" onclick="showGrid()" aria-label="Grid lab">📊 Grid</a></li>
+      <li><a href="#" onclick="showCanvasBuilder()" aria-label="Canvas builder">🎨 Canvas</a></li>
+      <li><a href="#" onclick="showCodeEditor()" aria-label="Code editor">💻 Editor</a></li>
+      <li><a href="#" onclick="show3DVisualizer()" aria-label="3D visualizer">🎯 3D View</a></li>
+      <li><a href="#" onclick="showAchievements()" aria-label="View achievements">🏆 Awards</a></li>
+    </ul>
+  </nav>
+
+  <main id="app" role="main" aria-live="polite">
+    <!-- Dynamic content loads here -->
+  </main>
+
+  <!-- Three.js for 3D Visualizer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- Safe Storage Utility (MUST load first) -->
+  <script src="JS/storage.js"></script>
+  
+  <!-- Your JavaScript files -->
+  <script src="JS/achievements.js"></script>
+  <script src="JS/boxModel.js"></script>
+  <script src="JS/flexboxLab.js"></script>
+  <script src="JS/gridLab.js"></script>
+  <script src="JS/canvasBuilder.js"></script>
+  <script src="JS/codeEditor.js"></script>
+  <script src="JS/visualizer3D.js"></script>
+  <script src="JS/ui.js"></script>
+</body>
+</html>

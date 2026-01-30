@@ -1,0 +1,29 @@
+function initFlexbox() {
+  const container = document.getElementById("flexContainer");
+  const cssOutput = document.getElementById("flexCssOutput");
+
+  const controls = {
+    flexDirection: document.getElementById("flexDirection"),
+    justifyContent: document.getElementById("justifyContent"),
+    alignItems: document.getElementById("alignItems"),
+  };
+
+  function updateFlexbox() {
+    container.style.flexDirection = controls.flexDirection.value;
+    container.style.justifyContent = controls.justifyContent.value;
+    container.style.alignItems = controls.alignItems.value;
+
+    cssOutput.textContent = `.flex-container {
+  display: flex;
+  flex-direction: ${controls.flexDirection.value};
+  justify-content: ${controls.justifyContent.value};
+  align-items: ${controls.alignItems.value};
+}`;
+  }
+
+  Object.values(controls).forEach((control) => {
+    control.addEventListener("change", updateFlexbox);
+  });
+
+  updateFlexbox();
+}

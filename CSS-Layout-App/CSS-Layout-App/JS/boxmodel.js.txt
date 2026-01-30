@@ -1,0 +1,40 @@
+function initBoxModel() {
+  const paddingSlider = document.getElementById("paddingSlider");
+  const marginSlider = document.getElementById("marginSlider");
+  const borderSlider = document.getElementById("borderSlider");
+  const cssOutput = document.getElementById("cssOutput");
+
+  function updateBoxModel() {
+    const padding = paddingSlider.value + "px";
+    const margin = marginSlider.value + "px";
+    const borderWidth = borderSlider.value + "px";
+
+    const preview = document.querySelector(".box-model-preview");
+    preview.style.margin = margin;
+    preview.style.borderWidth = borderWidth;
+
+    const paddingLayer = document.querySelector(".box-model-padding");
+    paddingLayer.style.margin = padding;
+
+    document.getElementById("paddingValue").textContent = padding;
+    document.getElementById("marginValue").textContent = margin;
+    document.getElementById("borderValue").textContent = borderWidth;
+
+    cssOutput.textContent = `
+.box-model-preview {
+  margin: ${margin};
+  border: ${borderWidth} solid #FF9800;
+}
+
+.box-model-padding {
+  margin: ${padding};
+}`.trim();
+  }
+
+  paddingSlider.addEventListener("input", updateBoxModel);
+  marginSlider.addEventListener("input", updateBoxModel);
+  borderSlider.addEventListener("input", updateBoxModel);
+
+  updateBoxModel();
+}
+

@@ -1,0 +1,35 @@
+function initGrid() {
+  const container = document.getElementById("gridContainer");
+  const cssOutput = document.getElementById("gridCssOutput");
+
+  const controls = {
+    gridColumns: document.getElementById("gridColumns"),
+    gridRows: document.getElementById("gridRows"),
+    gridGap: document.getElementById("gridGap"),
+  };
+
+  function updateGrid() {
+    const columns = controls.gridColumns.value;
+    const rows = controls.gridRows.value;
+    const gap = controls.gridGap.value + "px";
+
+    container.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+    container.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+    container.style.gap = gap;
+
+    document.getElementById("gapValue").textContent = gap;
+
+    cssOutput.textContent = `.grid-container {
+  display: grid;
+  grid-template-columns: repeat(${columns}, 1fr);
+  grid-template-rows: repeat(${rows}, 1fr);
+  gap: ${gap};
+}`;
+  }
+
+  controls.gridColumns.addEventListener("change", updateGrid);
+  controls.gridRows.addEventListener("change", updateGrid);
+  controls.gridGap.addEventListener("input", updateGrid);
+
+  updateGrid();
+}
